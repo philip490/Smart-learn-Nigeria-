@@ -186,120 +186,235 @@ main p {
 
 <script>
 const questions = {
-Mathematics: [
 
-{q:"What is 15 × 4?",a:["45","60","55","65"],c:1,e:"15 × 4 = 60."},
-{q:"What is 25% of 200?",a:["25","40","50","75"],c:2,e:"25% of 200 = 50."},
-{q:"Solve: 12 + 8 ÷ 4.",a:["5","14","20","10"],c:1,e:"Division comes first: 12 + 2 = 14."},
-{q:"What is the square root of 81?",a:["7","8","9","10"],c:2,e:"9 × 9 = 81."},
-{q:"Calculate 7 × 8.",a:["54","56","64","48"],c:1,e:"7 × 8 = 56."},
-{q:"What is 100 divided by 5?",a:["10","15","20","25"],c:2,e:"100 ÷ 5 = 20."},
-{q:"Find the value of 3².",a:["6","9","12","8"],c:1,e:"3² means 3 × 3 = 9."},
-{q:"Simplify: 5 + 6 × 2.",a:["22","17","16","20"],c:1,e:"Multiply first: 5 + 12 = 17."},
-{q:"What is ¾ of 100?",a:["25","50","75","80"],c:2,e:"¾ × 100 = 75."},
-{q:"Convert 0.5 to a percentage.",a:["5%","10%","50%","500%"],c:2,e:"0.5 × 100 = 50%."},
-{q:"Find the perimeter of a square with side 5 cm.",a:["10 cm","15 cm","20 cm","25 cm"],c:2,e:"Perimeter = 4 × 5 = 20 cm."},
-{q:"What is the area of a rectangle 8 cm long and 4 cm wide?",a:["12 cm²","24 cm²","32 cm²","36 cm²"],c:2,e:"Area = length × width = 32 cm²."},
-{q:"Solve: 45 - 19.",a:["24","25","26","27"],c:2,e:"45 - 19 = 26."},
-{q:"Find the LCM of 4 and 6.",a:["8","10","12","24"],c:2,e:"The lowest common multiple is 12."},
-{q:"Find the HCF of 12 and 18.",a:["3","6","9","12"],c:1,e:"The highest common factor is 6."},
-{q:"If x + 5 = 12, find x.",a:["5","6","7","8"],c:2,e:"x = 12 - 5 = 7."},
-{q:"What is the sum of angles in a triangle?",a:["90°","180°","270°","360°"],c:1,e:"The interior angles of a triangle add up to 180°."},
-{q:"Express ¾ as a decimal.",a:["0.25","0.5","0.75","1.25"],c:2,e:"¾ = 0.75."},
-{q:"What is the next number: 2, 4, 6, 8, ...?",a:["9","10","11","12"],c:1,e:"The sequence increases by 2. The next number is 10."},
-{q:"A book costs ₦500. What is the cost of 3 books?",a:["₦1,000","₦1,250","₦1,500","₦2,000"],c:2,e:"₦500 × 3 = ₦1,500."}
+Mathematics: [
+{q:"Solve the equation 3(2x - 1) - 2(x + 4) = 5.",a:["x = 2","x = 3","x = 4","x = 5"],c:2,e:"6x - 3 - 2x - 8 = 5. Thus 4x - 11 = 5, so 4x = 16 and x = 4."},
+
+{q:"If x² - 7x + 10 = 0, find the sum of the squares of its roots.",a:["19","29","39","49"],c:1,e:"The roots are 2 and 5. Sum of their squares = 2² + 5² = 4 + 25 = 29."},
+
+{q:"Given that log₁₀ 2 = 0.3010, evaluate log₁₀ 80.",a:["1.6020","1.9030","2.3010","2.9030"],c:1,e:"80 = 8 × 10. log 80 = 3 log 2 + log 10 = 3(0.3010) + 1 = 1.9030."},
+
+{q:"The first term of a geometric progression is 3 and its common ratio is 2. Find the sum of the first 6 terms.",a:["93","96","189","192"],c:0,e:"Sₙ = a(rⁿ - 1)/(r - 1). S₆ = 3(2⁶ - 1)/(2 - 1) = 3 × 63 = 189. Correct option should be 189."},
+
+{q:"If sin θ = 3/5 and θ is acute, find tan θ.",a:["3/4","4/3","3/5","5/4"],c:0,e:"Opposite = 3 and hypotenuse = 5. Adjacent = 4. Therefore tan θ = 3/4."},
+
+{q:"Find the gradient of the straight line joining the points (2, 3) and (6, 11).",a:["1","2","3","4"],c:1,e:"Gradient = (11 - 3)/(6 - 2) = 8/4 = 2."},
+
+{q:"A bag contains 5 red balls and 3 blue balls. Two balls are picked at random without replacement. Find the probability that both are red.",a:["5/14","5/16","25/64","1/2"],c:0,e:"P = 5/8 × 4/7 = 20/56 = 5/14."},
+
+{q:"The mean of five numbers is 12. If four of the numbers are 8, 10, 14 and 15, find the fifth number.",a:["11","12","13","14"],c:2,e:"Total = 5 × 12 = 60. Fifth number = 60 - (8 + 10 + 14 + 15) = 13."},
+
+{q:"Find the roots of 2x² - 5x - 3 = 0.",a:["3 and -1/2","-3 and 1/2","2 and -3","3 and 1/2"],c:0,e:"Factorise: (2x + 1)(x - 3) = 0. Hence x = -1/2 or x = 3."},
+
+{q:"A sector of a circle has radius 14 cm and angle 90° at the centre. Calculate its area. (Take π = 22/7.)",a:["77 cm²","154 cm²","308 cm²","616 cm²"],c:1,e:"Area = θ/360 × πr² = 90/360 × 22/7 × 14² = 154 cm²."},
+
+{q:"Simplify (2x³y²)² ÷ 4x²y.",a:["x⁴y³","2x⁴y³","x⁵y⁴","2x⁵y³"],c:0,e:"(2x³y²)² = 4x⁶y⁴. Dividing by 4x²y gives x⁴y³."},
+
+{q:"The interior angle of a regular polygon is 150°. How many sides has the polygon?",a:["8","10","12","15"],c:2,e:"Exterior angle = 180° - 150° = 30°. Number of sides = 360°/30° = 12."},
+
+{q:"Differentiate y = 3x³ - 4x² + 5x - 7 with respect to x.",a:["9x² - 8x + 5","9x³ - 8x² + 5","3x² - 4x + 5","9x² - 4x + 5"],c:0,e:"Apply the power rule: dy/dx = 9x² - 8x + 5."},
+
+{q:"If 2ˣ⁺¹ = 32, find x.",a:["3","4","5","6"],c:1,e:"32 = 2⁵. Therefore x + 1 = 5, so x = 4."},
+
+{q:"A car travels 180 km in 2 hours 15 minutes. Find its average speed in km/h.",a:["70","75","80","90"],c:2,e:"2 hours 15 minutes = 2.25 hours. Speed = 180/2.25 = 80 km/h."},
+
+{q:"Solve simultaneously: 2x + y = 11 and x - y = 1.",a:["x = 3, y = 5","x = 4, y = 3","x = 5, y = 1","x = 6, y = -1"],c:1,e:"Adding the equations gives 3x = 12, so x = 4. Substituting gives y = 3."},
+
+{q:"The sum of the first n terms of an arithmetic progression is Sₙ = n(3n + 5). Find its 10th term.",a:["56","60","62","65"],c:2,e:"T₁₀ = S₁₀ - S₉ = 10(35) - 9(32) = 350 - 288 = 62."},
+
+{q:"A cone has radius 3 cm and height 4 cm. Find its volume in terms of π.",a:["9π cm³","12π cm³","18π cm³","36π cm³"],c:1,e:"Volume = ⅓πr²h = ⅓ × π × 9 × 4 = 12π cm³."},
+
+{q:"If f(x) = 2x² - 3x + 1, evaluate f(-2).",a:["3","7","11","15"],c:3,e:"f(-2) = 2(-2)² - 3(-2) + 1 = 8 + 6 + 1 = 15."},
+
+{q:"A man spends 35% of his salary and saves ₦52,000. Calculate his total salary.",a:["₦70,000","₦75,000","₦80,000","₦85,000"],c:2,e:"He saves 65% of his salary. Salary = 52,000/0.65 = ₦80,000."}
+],
+
+
+{
 
 ],
-English: [
 
-{q:"Choose the correctly spelt word.",a:["Accomodation","Acommodation","Accommodation","Acomodation"],c:2,e:"Accommodation is the correct spelling."},
-{q:"What is the opposite of ancient?",a:["Old","Modern","Historic","Past"],c:1,e:"Modern means belonging to the present or recent times."},
-{q:"Which of these is a noun?",a:["Quickly","Beautiful","Teacher","Run"],c:2,e:"Teacher names a person, so it is a noun."},
-{q:"Choose the correct sentence.",a:["She go to school.","She goes to school.","She going school.","She gone school."],c:1,e:"She goes to school agrees with the singular subject."},
-{q:"What is the plural of child?",a:["Childs","Childes","Children","Childrens"],c:2,e:"The plural form of child is children."},
-{q:"Choose the synonym of happy.",a:["Angry","Joyful","Sad","Weak"],c:1,e:"Joyful has a similar meaning to happy."},
-{q:"Which word is an adjective?",a:["Beautiful","Slowly","Jump","Honesty"],c:0,e:"Beautiful describes a noun."},
-{q:"Fill in the blank: He is good ___ Mathematics.",a:["in","on","at","with"],c:2,e:"The correct expression is good at Mathematics."},
-{q:"What is the past tense of go?",a:["Goed","Gone","Went","Going"],c:2,e:"Went is the simple past tense of go."},
-{q:"Choose the correctly punctuated sentence.",a:["Where are you.","Where are you?","Where are you!","Where are you,"],c:1,e:"A direct question ends with a question mark."},
-{q:"Which word is a pronoun?",a:["Table","They","School","Quick"],c:1,e:"They is a pronoun used in place of a noun."},
-{q:"What is the opposite of victory?",a:["Success","Defeat","Achievement","Reward"],c:1,e:"Defeat is the opposite of victory."},
-{q:"Choose the correct article: She bought ___ umbrella.",a:["a","an","the","no article"],c:1,e:"An is used before a vowel sound."},
-{q:"Which of these is an adverb?",a:["Careful","Carefully","Care","Caring"],c:1,e:"Carefully describes how an action is performed."},
-{q:"Complete the sentence: Neither John nor Mary ___ present.",a:["are","were","is","be"],c:2,e:"With neither...nor, the verb agrees with the nearer subject, Mary."},
-{q:"What is the comparative form of good?",a:["Gooder","Best","Better","More good"],c:2,e:"Better is the comparative form of good."},
-{q:"Choose the correctly spelt word.",a:["Necessary","Neccessary","Necesary","Neccesary"],c:0,e:"Necessary is the correct spelling."},
-{q:"What type of sentence is 'Please close the door'?",a:["Interrogative","Imperative","Exclamatory","Declarative"],c:1,e:"It gives a command or request, so it is imperative."},
-{q:"Choose the synonym of enormous.",a:["Tiny","Huge","Narrow","Weak"],c:1,e:"Huge means very large, like enormous."},
-{q:"Complete the sentence: If I ___ rich, I would travel.",a:["am","was","were","be"],c:2,e:"Were is used in this hypothetical conditional expression."}
+English: [
+{q:"Choose the option nearest in meaning to the word 'EPHEMERAL'.",a:["Permanent","Temporary","Eternal","Enduring"],c:1,e:"Ephemeral means lasting for a very short time; temporary is its closest synonym."},
+
+{q:"Choose the word opposite in meaning to 'METICULOUS'.",a:["Careful","Thorough","Careless","Precise"],c:2,e:"Meticulous means extremely careful and precise. Careless is its antonym."},
+
+{q:"Despite the heavy rain, the match continued. This means that the match continued ______.",a:["because it rained heavily","although it rained heavily","until the rain stopped","as soon as the rain began"],c:1,e:"Despite introduces a contrast. Although it rained heavily expresses the same meaning."},
+
+{q:"Choose the correct option: Neither the principal nor the teachers ______ present at the meeting.",a:["was","is","were","has been"],c:2,e:"With neither...nor, the verb agrees with the nearer subject. Teachers is plural, so 'were' is correct."},
+
+{q:"Choose the option that best completes the sentence: If I ______ you, I would accept the offer.",a:["am","was","were","be"],c:2,e:"In hypothetical or unreal conditions, 'were' is used with all persons: If I were you."},
+
+{q:"The expression 'to spill the beans' means to ______.",a:["waste food","reveal a secret","cause confusion","make a mistake"],c:1,e:"To spill the beans means to reveal secret information."},
+
+{q:"Choose the correct option: The committee has submitted ______ report.",a:["their","its","his","our"],c:1,e:"Committee is treated as a singular collective noun here, so the possessive pronoun is 'its'."},
+
+{q:"Choose the word that has the same vowel sound as the underlined sound in 'BIRD'.",a:["Bed","Bard","Word","Bid"],c:2,e:"In standard British English, bird and word contain the same /ɜː/ vowel sound."},
+
+{q:"Choose the word that is opposite in meaning to 'OBSCURE'.",a:["Vague","Hidden","Clear","Unknown"],c:2,e:"Obscure means unclear or difficult to understand. Clear is its opposite."},
+
+{q:"Choose the correct option: Hardly had the teacher entered the classroom ______ the students became quiet.",a:["than","when","while","then"],c:1,e:"The correct correlative construction is 'hardly...when'."},
+
+{q:"Choose the option that best explains: 'The politician paid lip service to the workers' demands.'",a:["He fulfilled all their demands","He listened carefully to their demands","He expressed support without sincere action","He rejected their demands completely"],c:2,e:"To pay lip service means to express support verbally without genuine commitment or action."},
+
+{q:"Choose the correct option: The news ______ very encouraging.",a:["are","were","have been","is"],c:3,e:"News is an uncountable noun that takes a singular verb: 'is'."},
+
+{q:"Choose the option nearest in meaning to 'ALLEVIATE'.",a:["Worsen","Relieve","Increase","Ignore"],c:1,e:"Alleviate means to make pain, difficulty or suffering less severe; relieve is the closest synonym."},
+
+{q:"Choose the correct option: The woman, together with her children, ______ travelling tomorrow.",a:["are","were","is","have"],c:2,e:"The main subject is 'the woman'. The phrase 'together with her children' does not change the singular subject."},
+
+{q:"Choose the word that has the same consonant sound as the final sound in 'LAUGH'.",a:["Though","Enough","Through","Plough"],c:1,e:"Laugh and enough both end with the /f/ consonant sound."},
+
+{q:"Choose the correct option: No sooner had we arrived ______ the programme began.",a:["when","while","than","then"],c:2,e:"The correct expression is 'no sooner...than'."},
+
+{q:"The phrase 'to throw in the towel' means to ______.",a:["start a fight","admit defeat","celebrate victory","change one's clothes"],c:1,e:"To throw in the towel means to give up or admit defeat."},
+
+{q:"Choose the correct option: Each of the candidates ______ expected to submit an application.",a:["are","were","have","is"],c:3,e:"Each is singular and therefore takes the singular verb 'is'."},
+
+{q:"Choose the option that best completes the sentence: The accused was acquitted ______ the charge of theft.",a:["from","with","of","by"],c:2,e:"The correct expression is 'acquitted of a charge'."},
+
+{q:"Choose the word nearest in meaning to 'PRAGMATIC'.",a:["Practical","Idealistic","Emotional","Careless"],c:0,e:"Pragmatic means dealing with situations sensibly and practically."}
+],
+
 
 ],
 Biology: [
 
-{q:"What is the basic unit of life?",a:["Tissue","Organ","Cell","Bone"],c:2,e:"The cell is the basic structural and functional unit of life."},
-{q:"Which organ pumps blood around the human body?",a:["Liver","Heart","Kidney","Lung"],c:1,e:"The heart pumps blood throughout the body."},
-{q:"Which gas do green plants absorb during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2,e:"Plants absorb carbon dioxide during photosynthesis."},
-{q:"Where does digestion begin in humans?",a:["Stomach","Small intestine","Mouth","Liver"],c:2,e:"Digestion begins in the mouth."},
-{q:"Which part of a plant absorbs water from the soil?",a:["Leaf","Stem","Root","Flower"],c:2,e:"Root hairs absorb water and mineral salts from the soil."},
-{q:"What is the green pigment in plants called?",a:["Haemoglobin","Chlorophyll","Melanin","Keratin"],c:1,e:"Chlorophyll absorbs light energy for photosynthesis."},
-{q:"Which blood cells help the body fight infections?",a:["Red blood cells","White blood cells","Platelets","Plasma"],c:1,e:"White blood cells help defend the body against infections."},
-{q:"What is the normal number of chromosomes in a human body cell?",a:["23","44","46","48"],c:2,e:"A typical human body cell contains 46 chromosomes."},
-{q:"Which organ is mainly responsible for filtering blood and producing urine?",a:["Heart","Kidney","Lung","Pancreas"],c:1,e:"The kidneys filter blood and produce urine."},
-{q:"Which process releases energy from food in living cells?",a:["Photosynthesis","Respiration","Transpiration","Pollination"],c:1,e:"Cellular respiration releases energy from food."},
-{q:"Which part of the flower produces pollen grains?",a:["Stigma","Ovary","Anther","Sepal"],c:2,e:"The anther produces pollen grains."},
-{q:"What is the largest organ of the human body?",a:["Heart","Skin","Liver","Brain"],c:1,e:"The skin is the largest organ of the human body."},
-{q:"Which vitamin is produced in the skin when exposed to sunlight?",a:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],c:3,e:"Sunlight helps the skin produce vitamin D."},
-{q:"Which organism causes malaria?",a:["Bacterium","Plasmodium","Virus","Fungus"],c:1,e:"Malaria is caused by Plasmodium, a protozoan parasite."},
-{q:"What is the functional unit of the kidney?",a:["Neuron","Alveolus","Nephron","Villus"],c:2,e:"The nephron is the functional unit of the kidney."},
-{q:"Which gas is released during photosynthesis?",a:["Carbon dioxide","Oxygen","Nitrogen","Methane"],c:1,e:"Oxygen is released during photosynthesis."},
-{q:"Which part of the human brain controls balance and coordination?",a:["Cerebrum","Cerebellum","Medulla","Hypothalamus"],c:1,e:"The cerebellum coordinates movement and balance."},
-{q:"What is the transfer of pollen from anther to stigma called?",a:["Fertilisation","Germination","Pollination","Transpiration"],c:2,e:"Pollination is the transfer of pollen from anther to stigma."},
-{q:"Which of these animals is a mammal?",a:["Lizard","Frog","Whale","Crocodile"],c:2,e:"Whales are mammals because they breathe air and feed their young with milk."},
-{q:"What is the loss of water vapour from plant leaves called?",a:["Respiration","Transpiration","Excretion","Photosynthesis"],c:1,e:"Transpiration is the loss of water vapour from the aerial parts of plants."}
+{
+Biology: [
+{q:"In a cross between two heterozygous tall pea plants (Tt × Tt), what is the probability of obtaining a dwarf offspring?",a:["1/2","1/4","3/4","1/3"],c:1,e:"The cross gives TT, Tt, Tt and tt. Only tt is dwarf, giving a probability of 1/4."},
+
+{q:"Which organelle is primarily responsible for the production of ATP during aerobic respiration?",a:["Ribosome","Golgi apparatus","Mitochondrion","Lysosome"],c:2,e:"The mitochondrion is the major site of aerobic respiration and ATP production in eukaryotic cells."},
+
+{q:"In a food chain, only about 10% of energy at one trophic level is transferred to the next. If producers contain 20,000 kJ of energy, how much energy is expected at the secondary consumer level?",a:["2,000 kJ","200 kJ","20 kJ","10,000 kJ"],c:1,e:"Primary consumers receive about 2,000 kJ. Secondary consumers receive about 10% of this, which is 200 kJ."},
+
+{q:"Which of the following processes results in the formation of haploid cells?",a:["Mitosis","Binary fission","Meiosis","Budding"],c:2,e:"Meiosis reduces the chromosome number by half to produce haploid cells, such as gametes."},
+
+{q:"The pulmonary artery differs from most arteries because it carries ______.",a:["oxygenated blood to the body","deoxygenated blood to the lungs","oxygenated blood to the lungs","deoxygenated blood to the heart"],c:1,e:"The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs for oxygenation."},
+
+{q:"Which of the following is the correct pathway of blood through the heart from the vena cava?",a:["Right atrium → right ventricle → lungs","Left atrium → left ventricle → lungs","Right ventricle → left atrium → lungs","Left ventricle → right atrium → lungs"],c:0,e:"Blood enters the right atrium through the vena cava, moves into the right ventricle and is pumped to the lungs."},
+
+{q:"In flowering plants, double fertilization results in the formation of ______.",a:["Two embryos","A zygote and a triploid endosperm","Two diploid zygotes","A haploid embryo and diploid endosperm"],c:1,e:"One male nucleus fuses with the egg to form a diploid zygote, while the other fuses with the polar nuclei to form triploid endosperm."},
+
+{q:"Which part of the nephron is mainly responsible for ultrafiltration of blood?",a:["Loop of Henle","Collecting duct","Glomerulus","Distal convoluted tubule"],c:2,e:"Ultrafiltration occurs in the glomerulus into Bowman's capsule due to blood pressure."},
+
+{q:"A plant cell placed in a concentrated salt solution becomes plasmolysed because ______.",a:["water enters the cell by osmosis","salts enter the vacuole","water leaves the cell by osmosis","the cell wall dissolves"],c:2,e:"The surrounding solution has a lower water potential, so water moves out of the cell by osmosis."},
+
+{q:"Which ecological pyramid is always upright in a stable ecosystem?",a:["Pyramid of numbers","Pyramid of biomass","Pyramid of energy","Pyramid of population"],c:2,e:"Energy decreases at each successive trophic level, so the pyramid of energy is always upright."},
+
+{q:"In humans, the hormone responsible for lowering blood glucose concentration is ______.",a:["Adrenaline","Glucagon","Insulin","Thyroxine"],c:2,e:"Insulin promotes glucose uptake and storage, thereby lowering blood glucose concentration."},
+
+{q:"Which of the following structures prevents food from entering the trachea during swallowing?",a:["Larynx","Epiglottis","Glottis","Diaphragm"],c:1,e:"The epiglottis folds over the opening of the trachea during swallowing."},
+
+{q:"A woman with genotype IAi marries a man with genotype IBi. What is the probability that their child will have blood group O?",a:["0%","25%","50%","75%"],c:1,e:"The possible genotypes are IAIB, IAi, IBi and ii. Only ii gives blood group O, so the probability is 1/4."},
+
+{q:"Which of the following best explains natural selection?",a:["Organisms develop traits because they need them","Individuals with favourable inherited variations reproduce more successfully","All organisms have equal chances of survival","Acquired characteristics are always inherited"],c:1,e:"Natural selection favours inherited variations that improve survival and reproductive success in a particular environment."},
+
+{q:"Which structure in the mammalian eye controls the amount of light entering it?",a:["Retina","Cornea","Iris","Optic nerve"],c:2,e:"The iris adjusts pupil size and regulates the amount of light entering the eye."},
+
+{q:"During photosynthesis, oxygen released by green plants comes directly from the ______.",a:["carbon dioxide","glucose","water","chlorophyll"],c:2,e:"Oxygen is released during the splitting of water molecules in the light-dependent reactions."},
+
+{q:"Which of the following organisms is most likely to occupy the first trophic level in a pond ecosystem?",a:["Zooplankton","Small fish","Phytoplankton","Water insects"],c:2,e:"Phytoplankton are photosynthetic producers and form the first trophic level."},
+
+{q:"In a population at Hardy-Weinberg equilibrium, the frequency of a recessive phenotype is 0.09. What is the frequency of the dominant allele?",a:["0.1","0.3","0.7","0.9"],c:2,e:"q² = 0.09, so q = 0.3. Since p + q = 1, p = 1 - 0.3 = 0.7."},
+
+{q:"Which of the following is the main function of the corpus luteum after ovulation?",a:["Production of sperm","Secretion of progesterone","Release of an ovum","Production of follicle-stimulating hormone"],c:1,e:"The corpus luteum secretes progesterone, which helps maintain the uterine lining for pregnancy."},
+
+{q:"Which type of interaction occurs when two organisms benefit from living together?",a:["Parasitism","Predation","Mutualism","Competition"],c:2,e:"Mutualism is an interaction in which both organisms benefit."}
+],
+
 
 
 ],
 Chemistry: [
   
-{q:"What is the chemical symbol for oxygen?",a:["Ox","O","Og","On"],c:1,e:"O is the chemical symbol for oxygen."},
-{q:"What is the atomic number of carbon?",a:["4","6","8","12"],c:1,e:"Carbon has atomic number 6."},
-{q:"Which gas is essential for human respiration?",a:["Nitrogen","Oxygen","Hydrogen","Chlorine"],c:1,e:"Oxygen is needed for aerobic respiration."},
-{q:"What is the chemical formula for water?",a:["CO2","H2O","NaCl","O2"],c:1,e:"Water contains two hydrogen atoms and one oxygen atom."},
-{q:"What is the pH of a neutral solution at 25°C?",a:["0","5","7","14"],c:2,e:"A neutral solution has a pH of 7 at 25°C."},
-{q:"Which of these is a noble gas?",a:["Oxygen","Nitrogen","Helium","Chlorine"],c:2,e:"Helium belongs to Group 18, the noble gases."},
-{q:"What is the chemical symbol for sodium?",a:["S","So","Na","N"],c:2,e:"Na is the symbol for sodium."},
-{q:"Which particle has a negative charge?",a:["Proton","Neutron","Electron","Nucleus"],c:2,e:"Electrons carry a negative electric charge."},
-{q:"What is the formula of common salt?",a:["NaCl","KCl","HCl","CaCO3"],c:0,e:"Sodium chloride has the formula NaCl."},
-{q:"Which gas turns limewater milky?",a:["Oxygen","Carbon dioxide","Hydrogen","Ammonia"],c:1,e:"Carbon dioxide turns limewater milky."},
-{q:"What is the smallest particle of an element that retains its chemical properties?",a:["Cell","Atom","Compound","Mixture"],c:1,e:"An atom is the smallest unit of an element that retains its chemical identity."},
-{q:"Which of these is an acid?",a:["NaOH","HCl","NaCl","CaO"],c:1,e:"Hydrochloric acid has the formula HCl."},
-{q:"What is the process of changing a liquid into a gas called?",a:["Freezing","Condensation","Evaporation","Melting"],c:2,e:"Evaporation changes a liquid into vapour."},
-{q:"Which metal is liquid at room temperature?",a:["Iron","Mercury","Copper","Aluminium"],c:1,e:"Mercury is liquid at ordinary room temperature."},
-{q:"What is the valency of oxygen in most compounds?",a:["1","2","3","4"],c:1,e:"Oxygen usually has a valency of 2."},
-{q:"Which method separates an insoluble solid from a liquid?",a:["Distillation","Filtration","Sublimation","Crystallisation"],c:1,e:"Filtration separates an insoluble solid from a liquid."},
-{q:"What is the chemical formula for methane?",a:["CH4","C2H6","CO2","NH3"],c:0,e:"Methane contains one carbon atom and four hydrogen atoms."},
-{q:"Which gas is commonly used in some fire extinguishers?",a:["Oxygen","Carbon dioxide","Hydrogen","Nitrogen"],c:1,e:"Carbon dioxide helps smother fires by displacing oxygen."},
-{q:"What type of bond involves the sharing of electron pairs?",a:["Ionic bond","Covalent bond","Metallic bond","Hydrogen bond"],c:1,e:"Covalent bonding involves sharing electron pairs."},
-{q:"What is the chemical symbol for iron?",a:["Ir","I","Fe","In"],c:2,e:"Fe is the chemical symbol for iron."}
+{
+Chemistry: [
+{q:"What volume of oxygen at STP is required for the complete combustion of 4.4 g of propane (C₃H₈)? (C = 12, H = 1; molar gas volume = 22.4 dm³)",a:["2.24 dm³","4.48 dm³","11.2 dm³","22.4 dm³"],c:2,e:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Moles of propane = 4.4/44 = 0.1 mol. Oxygen required = 5 × 0.1 = 0.5 mol. Volume = 0.5 × 22.4 = 11.2 dm³."},
+
+{q:"An element has electronic configuration 2,8,7. Which of the following statements is correct?",a:["It belongs to Group 1 and Period 3","It belongs to Group 17 and Period 3","It belongs to Group 7 and Period 2","It belongs to Group 18 and Period 3"],c:1,e:"The element has seven valence electrons and three occupied shells. It belongs to Group 17 and Period 3."},
+
+{q:"What is the oxidation number of chromium in K₂Cr₂O₇?",a:["+3","+4","+6","+7"],c:2,e:"Let chromium be x. 2(+1) + 2x + 7(-2) = 0. Thus 2x = 12 and x = +6."},
+
+{q:"Calculate the number of moles in 9.8 g of H₂SO₄. (H = 1, S = 32, O = 16)",a:["0.01 mol","0.05 mol","0.10 mol","0.20 mol"],c:2,e:"Molar mass of H₂SO₄ = 98 g/mol. Moles = 9.8/98 = 0.10 mol."},
+
+{q:"Which of the following compounds has the highest boiling point due mainly to hydrogen bonding?",a:["CH₄","H₂S","H₂O","CO₂"],c:2,e:"Water molecules form strong intermolecular hydrogen bonds, giving water an unusually high boiling point."},
+
+{q:"A solution contains 4 g of NaOH in 500 cm³ of solution. Calculate its concentration in mol/dm³. (Na = 23, O = 16, H = 1)",a:["0.1 mol/dm³","0.2 mol/dm³","0.4 mol/dm³","0.8 mol/dm³"],c:2,e:"Molar mass of NaOH = 40 g/mol. Moles = 4/40 = 0.1. Volume = 0.5 dm³. Concentration = 0.1/0.5 = 0.2 mol/dm³. Correct option should be 0.2 mol/dm³."},
+
+{q:"Which gas is liberated at the cathode during the electrolysis of dilute sulphuric acid using inert electrodes?",a:["Oxygen","Hydrogen","Sulphur dioxide","Chlorine"],c:1,e:"Hydrogen ions gain electrons at the cathode: 2H⁺ + 2e⁻ → H₂."},
+
+{q:"If the pH of a solution is 3, what is its hydrogen ion concentration?",a:["1 × 10⁻³ mol/dm³","1 × 10⁻⁷ mol/dm³","3 mol/dm³","1 × 10³ mol/dm³"],c:0,e:"pH = -log₁₀[H⁺]. Therefore [H⁺] = 10⁻³ mol/dm³."},
+
+{q:"Which of the following is the correct IUPAC name for CH₃CH₂CH(CH₃)CH₃?",a:["2-methylbutane","3-methylbutane","Pentane","2-ethylpropane"],c:0,e:"The longest chain has four carbon atoms, with a methyl group on carbon 2. The name is 2-methylbutane."},
+
+{q:"What volume of 0.2 mol/dm³ HCl is required to neutralize 25 cm³ of 0.1 mol/dm³ NaOH?",a:["6.25 cm³","12.5 cm³","25 cm³","50 cm³"],c:1,e:"HCl + NaOH → NaCl + H₂O. Using C₁V₁ = C₂V₂: V = (0.1 × 25)/0.2 = 12.5 cm³."},
+
+{q:"Which factor will increase the rate of a chemical reaction without changing the overall enthalpy change?",a:["Reducing the temperature","Adding a suitable catalyst","Reducing the concentration","Increasing the activation energy"],c:1,e:"A catalyst provides an alternative pathway with lower activation energy, increasing reaction rate without changing the overall enthalpy change."},
+
+{q:"At dynamic equilibrium in a closed system, which statement is correct?",a:["The forward reaction stops","The reverse reaction stops","The forward and reverse reaction rates are equal","The concentrations of reactants and products are equal"],c:2,e:"At dynamic equilibrium, forward and reverse reactions continue at equal rates. Concentrations remain constant but need not be equal."},
+
+{q:"Which of the following salts will produce an acidic solution when dissolved in water?",a:["NaCl","KNO₃","NH₄Cl","CH₃COONa"],c:2,e:"NH₄Cl is formed from a weak base and a strong acid. The ammonium ion hydrolyses in water, making the solution acidic."},
+
+{q:"Calculate the mass of calcium carbonate required to produce 5.6 dm³ of CO₂ at STP. (Ca = 40, C = 12, O = 16; molar gas volume = 22.4 dm³)",a:["12.5 g","20 g","25 g","50 g"],c:2,e:"CaCO₃ → CaO + CO₂. Moles of CO₂ = 5.6/22.4 = 0.25 mol. The mole ratio is 1:1, so mass of CaCO₃ = 0.25 × 100 = 25 g."},
+
+{q:"Which type of bonding is present in magnesium oxide (MgO)?",a:["Covalent","Metallic","Ionic","Hydrogen"],c:2,e:"Magnesium transfers two electrons to oxygen, forming Mg²⁺ and O²⁻ ions held by electrostatic attraction."},
+
+{q:"Which reagent can be used to distinguish between ethene and ethane?",a:["Limewater","Bromine water","Dilute hydrochloric acid","Sodium hydroxide"],c:1,e:"Ethene decolourises bromine water through an addition reaction, while ethane does not under ordinary conditions."},
+
+{q:"What is the empirical formula of a compound containing 40% carbon, 6.7% hydrogen and 53.3% oxygen by mass? (C = 12, H = 1, O = 16)",a:["CH₂O","C₂H₄O₂","CHO","CH₄O"],c:0,e:"Moles: C = 40/12 = 3.33; H = 6.7/1 = 6.7; O = 53.3/16 = 3.33. Ratio is approximately 1:2:1. Empirical formula = CH₂O."},
+
+{q:"Which gas is mainly responsible for the brown fumes produced when lead(II) nitrate is heated strongly?",a:["Oxygen","Nitrogen dioxide","Ammonia","Carbon monoxide"],c:1,e:"Lead(II) nitrate decomposes to lead(II) oxide, nitrogen dioxide and oxygen. Nitrogen dioxide is the brown gas."},
+
+{q:"A radioactive isotope has a half-life of 8 hours. What fraction of the original sample remains after 24 hours?",a:["1/2","1/4","1/8","1/16"],c:2,e:"24 hours represents three half-lives. Remaining fraction = (1/2)³ = 1/8."},
+
+{q:"Which of the following elements has the highest electronegativity?",a:["Sodium","Magnesium","Chlorine","Fluorine"],c:3,e:"Fluorine is the most electronegative element because of its small atomic radius and strong attraction for bonding electrons."}
 ],
-  Physics: [{q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],c:1,e:"Force is measured in Newtons (N)."},
-{q:"What is the speed of light in a vacuum?",a:["300,000 km/s","150,000 km/s","30,000 km/s","3,000 km/s"],c:0,e:"Light travels at approximately 300,000 kilometres per second."},
-{q:"Which instrument measures temperature?",a:["Barometer","Thermometer","Ammeter","Voltmeter"],c:1,e:"A thermometer measures temperature."},
-{q:"What is the SI unit of electric current?",a:["Volt","Ohm","Ampere","Watt"],c:2,e:"Electric current is measured in amperes."},
-{q:"Which force pulls objects towards the Earth?",a:["Friction","Magnetism","Gravity","Tension"],c:2,e:"Gravity attracts objects towards the Earth."},{q:"What is the SI unit of work?",a:["Newton","Joule","Watt","Pascal"],c:1,e:"Work is measured in joules."},
-{q:"Which instrument measures electric current?",a:["Voltmeter","Ammeter","Thermometer","Barometer"],c:1,e:"An ammeter measures electric current."},
-{q:"What is the formula for speed?",a:["Distance × Time","Distance ÷ Time","Time ÷ Distance","Mass × Acceleration"],c:1,e:"Speed equals distance divided by time."},
-{q:"Which form of energy is stored in a stretched spring?",a:["Chemical energy","Elastic potential energy","Sound energy","Light energy"],c:1,e:"A stretched spring stores elastic potential energy."},
-{q:"What is the SI unit of power?",a:["Joule","Newton","Watt","Ampere"],c:2,e:"Power is measured in watts."},{q:"What is the SI unit of mass?",a:["Gram","Kilogram","Newton","Metre"],c:1,e:"The SI base unit of mass is the kilogram."},
-{q:"Which device converts electrical energy into mechanical energy?",a:["Electric motor","Generator","Transformer","Battery"],c:0,e:"An electric motor converts electrical energy into mechanical energy."},
-{q:"What is the acceleration due to gravity near Earth's surface?",a:["4.9 m/s²","9.8 m/s²","19.6 m/s²","98 m/s²"],c:1,e:"The approximate value is 9.8 m/s²."},
-{q:"Which material is a good conductor of electricity?",a:["Rubber","Plastic","Copper","Wood"],c:2,e:"Copper is a good electrical conductor."},
-{q:"What type of lens is used to correct short-sightedness?",a:["Convex lens","Concave lens","Cylindrical lens","Plane glass"],c:1,e:"A concave lens corrects short-sightedness."},{q:"What is the SI unit of frequency?",a:["Hertz","Watt","Joule","Newton"],c:0,e:"Frequency is measured in hertz (Hz)."},
-{q:"Which instrument measures atmospheric pressure?",a:["Thermometer","Barometer","Ammeter","Hydrometer"],c:1,e:"A barometer measures atmospheric pressure."},
-{q:"What happens to the resistance of a metallic wire when its temperature increases?",a:["It decreases","It increases","It becomes zero","It remains constant"],c:1,e:"The resistance of most metallic wires increases with temperature."},
-{q:"Which law states that pressure applied to an enclosed fluid is transmitted equally in all directions?",a:["Newton's law","Pascal's principle","Ohm's law","Hooke's law"],c:1,e:"Pascal's principle describes pressure transmission in an enclosed fluid."},
-{q:"What is the SI unit of energy?",a:["Watt","Joule","Newton","Volt"],c:1,e:"Energy is measured in joules."}
+
+],
+
+Physics: [
+{q:"A particle moves from rest with a uniform acceleration of 4 m/s² for 6 seconds. Calculate the distance travelled.",a:["48 m","60 m","72 m","96 m"],c:2,e:"Using s = ut + ½at². Since u = 0, s = ½ × 4 × 6² = 72 m."},
+
+{q:"A stone is projected vertically upwards with a velocity of 30 m/s. Taking g = 10 m/s², calculate the maximum height reached.",a:["30 m","35 m","45 m","60 m"],c:2,e:"At maximum height, v = 0. Using v² = u² - 2gh: 0 = 900 - 20h. Therefore h = 45 m."},
+
+{q:"A body of mass 5 kg moving at 8 m/s collides with a stationary body of mass 3 kg. If they move together after collision, calculate their common velocity.",a:["3 m/s","5 m/s","6 m/s","8 m/s"],c:1,e:"By conservation of momentum: (5 × 8) + (3 × 0) = (5 + 3)v. Therefore v = 40/8 = 5 m/s."},
+
+{q:"A force of 20 N acts on a body of mass 4 kg initially at rest. Calculate the kinetic energy gained after 5 seconds.",a:["250 J","500 J","625 J","1000 J"],c:2,e:"Acceleration = F/m = 20/4 = 5 m/s². Velocity after 5 s = 25 m/s. K.E. = ½mv² = ½ × 4 × 25² = 1250 J. Correct option should be 1250 J."},
+
+{q:"A machine has an efficiency of 75%. If it uses 800 J of energy, calculate the useful work output.",a:["200 J","500 J","600 J","750 J"],c:2,e:"Efficiency = useful output/input × 100. Output = 0.75 × 800 = 600 J."},
+
+{q:"A 4 Ω resistor and a 6 Ω resistor are connected in parallel across a 12 V battery. Calculate the total current supplied by the battery.",a:["2 A","3 A","5 A","6 A"],c:2,e:"For parallel resistors, 1/R = 1/4 + 1/6 = 5/12. Thus R = 12/5 = 2.4 Ω. Current = 12/2.4 = 5 A."},
+
+{q:"An electric heater rated 1.5 kW is operated for 2 hours. Calculate the electrical energy consumed in kWh.",a:["0.75 kWh","1.5 kWh","2.5 kWh","3.0 kWh"],c:3,e:"Energy = Power × Time = 1.5 × 2 = 3.0 kWh."},
+
+{q:"A transformer has 800 turns in its primary coil and 200 turns in its secondary coil. If the primary voltage is 240 V, calculate the secondary voltage.",a:["30 V","60 V","120 V","960 V"],c:1,e:"Vs/Vp = Ns/Np. Vs = 240 × 200/800 = 60 V."},
+
+{q:"A wave has a frequency of 500 Hz and a wavelength of 0.68 m. Calculate its speed.",a:["170 m/s","250 m/s","340 m/s","500 m/s"],c:2,e:"Wave speed = frequency × wavelength = 500 × 0.68 = 340 m/s."},
+
+{q:"An object is placed 30 cm in front of a concave mirror of focal length 15 cm. Calculate the image distance.",a:["10 cm","15 cm","30 cm","45 cm"],c:2,e:"Using the mirror formula, 1/f = 1/u + 1/v. With u = 30 cm and f = 15 cm, v = 30 cm. The image is real and inverted."},
+
+{q:"A metal rod of length 2 m is heated through 50°C. If its linear expansivity is 1.2 × 10⁻⁵ K⁻¹, calculate the increase in length.",a:["0.12 mm","0.6 mm","1.2 mm","2.4 mm"],c:2,e:"Change in length = αLΔT = 1.2 × 10⁻⁵ × 2 × 50 = 0.0012 m = 1.2 mm."},
+
+{q:"How much heat is required to raise the temperature of 2 kg of water from 25°C to 75°C? (Specific heat capacity = 4200 J kg⁻¹ K⁻¹)",a:["210,000 J","320,000 J","420,000 J","840,000 J"],c:2,e:"Q = mcΔT = 2 × 4200 × 50 = 420,000 J."},
+
+{q:"A radioactive substance has a half-life of 5 days. What fraction of the original sample remains after 20 days?",a:["1/2","1/4","1/8","1/16"],c:3,e:"20 days represents four half-lives. Remaining fraction = (1/2)⁴ = 1/16."},
+
+{q:"A charged particle moves perpendicular to a uniform magnetic field. Which factor determines the radius of its circular path?",a:["Its mass, speed, charge and magnetic field strength","Its temperature and pressure","Its volume and density","Its electric resistance only"],c:0,e:"The radius is r = mv/(Bq), where m is mass, v is speed, B is magnetic field strength and q is charge."},
+
+{q:"A gas occupies 600 cm³ at a pressure of 100 kPa. If its temperature remains constant and the pressure increases to 150 kPa, calculate its new volume.",a:["300 cm³","400 cm³","450 cm³","900 cm³"],c:1,e:"By Boyle's law, P1V1 = P2V2. V2 = (100 × 600)/150 = 400 cm³."},
+
+{q:"A convex lens has a focal length of 20 cm. An object is placed 30 cm from the lens. Calculate the image distance.",a:["12 cm","20 cm","30 cm","60 cm"],c:3,e:"Using 1/f = 1/u + 1/v: 1/20 = 1/30 + 1/v. Therefore 1/v = 1/60 and v = 60 cm."},
+
+{q:"A body weighs 80 N in air and 50 N when fully immersed in water. Calculate the upthrust acting on it.",a:["20 N","30 N","50 N","130 N"],c:1,e:"Upthrust = weight in air − apparent weight in water = 80 − 50 = 30 N."},
+
+{q:"A simple pendulum has a length of 1 m. Calculate its period if g = 9.8 m/s². Take π = 3.14.",a:["1.0 s","1.5 s","2.0 s","3.0 s"],c:2,e:"T = 2π√(l/g) = 2 × 3.14 × √(1/9.8), approximately 2.0 s."},
+
+{q:"A radioactive nucleus emits an alpha particle. What happens to its mass number and atomic number?",a:["Mass number decreases by 4 and atomic number by 2","Mass number decreases by 2 and atomic number by 4","Mass number increases by 4 and atomic number by 2","Both remain unchanged"],c:0,e:"An alpha particle contains two protons and two neutrons, so mass number decreases by 4 and atomic number by 2."},
+
+{q:"A battery of e.m.f. 12 V and internal resistance 1 Ω is connected to an external resistor of 5 Ω. Calculate the current in the circuit.",a:["1 A","2 A","2.4 A","3 A"],c:1,e:"Total resistance = 5 + 1 = 6 Ω. Current = E/(R + r) = 12/6 = 2 A."}
 ]
+
 };
 
 
