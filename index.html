@@ -120,7 +120,7 @@ main p {
 </head>
 <body>
 <header><img src="SmartLearn-logo.png" alt="SmartLearn Nigeria Logo" style="width:130px; max-width:40%; height:auto;">
-<h1>🎓 SmartLearn Nigeria</h1>
+
 <p>Learn • Practise • Succeed</p>
 </header>
 <main>
@@ -535,7 +535,7 @@ const auth = getAuth(app);
   <button onclick="document.getElementById('home').classList.remove('hidden'); document.getElementById('studentDashboard').style.display='none';">Back to Home</button>
 </div>
 
-  <script type="module">
+<script type="module">
 import { getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
   getAuth,
@@ -562,31 +562,38 @@ document.getElementById("registerBtn").onclick = async () => {
 
 document.getElementById("loginBtn").onclick = async () => {
   try {
-    await signInWithEmailAndPassword(auth, email.value, password.value);
+    const result = await signInWithEmailAndPassword(auth, email.value, password.value);
+    const user = result.user;
 
-document.getElementById("studentAccount").style.display = "none";
-document.getElementById("studentDashboard").style.display = "block";
-document.getElementById("dashboardEmail").textContent = user.email;
-    
+    document.getElementById("studentAccount").style.display = "none";
+    document.getElementById("studentDashboard").style.display = "block";
+    document.getElementById("dashboardEmail").textContent = user.email;
 
-message.textContent = "Login successful!";
+    message.textContent = "Login successful!";
   } catch (error) {
     message.textContent = error.message;
   }
 };
 
 document.getElementById("logoutBtn").onclick = async () => {
-  await signOut(auth);
-  message.textContent = "You have logged out.";
+  try {
+    await signOut(auth);
+    message.textContent = "You have logged out.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
 };
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
-    message.textContent = "Logged in as " + user.email;
-
+    document.getElementById("studentAccount").style.display = "none";
+    document.getElementById("studentDashboard").style.display = "block";
     document.getElementById("dashboardEmail").textContent = user.email;
-}
-);
+  } else {
+    document.getElementById("studentAccount").style.display = "block";
+    document.getElementById("studentDashboard").style.display = "none";
+  }
+});
 </script>
 </body>
 </html>
