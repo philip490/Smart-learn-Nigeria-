@@ -583,8 +583,10 @@ document.getElementById("logoutBtn").onclick = async () => {
 onAuthStateChanged(auth, (user) => {
   if (user) {
     message.textContent = "Logged in as " + user.email;
-  }
-});
+
+    document.getElementById("dashboardEmail").textContent = user.email;
+}
+);
 </script>
 </body>
 </html>
