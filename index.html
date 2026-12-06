@@ -528,6 +528,7 @@ const auth = getAuth(app);
 </div>
 <div id="studentDashboard" style="display:none;background:white;padding:20px;margin:20px;border-radius:15px;">
   <h2>Welcome to Your Student Dashboard!</h2>
+  <p>Student Email: <span id="dashboardEmail"></span></p>
   <p>You are successfully logged in to SmartLearn Nigeria.</p>
   <h3>Your Learning Progress</h3>
   <p>Start practising and improve your examination performance.</p>
@@ -565,6 +566,8 @@ document.getElementById("loginBtn").onclick = async () => {
 
 document.getElementById("studentAccount").style.display = "none";
 document.getElementById("studentDashboard").style.display = "block";
+document.getElementById("dashboardEmail").textContent = auth.currentUser.email;
+    
 
 message.textContent = "Login successful!";
   } catch (error) {
