@@ -496,5 +496,21 @@ updateStats();
 
 updateStats();
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ0inamRARAzY2BH0-XR7Q8t8f3dcocW0",
+  authDomain: "smartlearn-nigeria-bf3f2.firebaseapp.com",
+  projectId: "smartlearn-nigeria-bf3f2",
+  storageBucket: "smartlearn-nigeria-bf3f2.firebasestorage.app",
+  messagingSenderId: "895898860321",
+  appId: "1:895898860321:web:41e13d8bddce7721de9c60"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+</script>
 </body>
 </html>
