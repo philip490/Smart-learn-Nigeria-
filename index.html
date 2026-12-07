@@ -1208,6 +1208,38 @@ window.loadQuizResults = async function() {
       history.innerHTML = "<h3>My Quiz History</h3><p>No quizzes completed yet.</p>";
       return;
     }
+    const results = snapshot.docs.map(doc => doc.data());
+
+const totalQuizzes = results.length;
+
+const average = Math.round(
+  results.reduce((sum, item) => sum + item.percent, 0) / totalQuizzes
+);
+
+const highest = Math.max(...results.map(item => item.percent));
+
+const subjects = {};
+
+results.forEach(item => {
+  if (!subjects[item.subject]) {
+    subjects[item.subject] = [];
+  }
+  subjects[item.subject].push(item.percent);
+});
+
+const subjectAverages = Object.entries(subjects).map(([name, scores]) => ({
+  name,
+  average: scores.reduce((a, b) => a + b, 0) / scores.length
+}));
+
+subjectAverages.sort((a, b) => b.average - a.average);
+
+document.getElementById("totalQuizzes").textContent = totalQuizzes;
+document.getElementById("averageScore").textContent = average + "%";
+document.getElementById("highestScore").textContent = highest + "%";
+document.getElementById("strongestSubject").textContent = subjectAverages[0].name;
+document.getElementById("weakestSubject").textContent =
+  subjectAverages[subjectAverages.length - 1].name;
 
     let output = "<h3>My Quiz History</h3>";
 
@@ -1292,6 +1324,14 @@ const auth = getAuth(app);
   <p>You are successfully logged in to SmartLearn Nigeria.</p>
   <h3>Your Learning Progress</h3>
   <div id="performanceHistory">
+    <div id="performanceSummary">
+  <h3>My Performance Summary</h3>
+  <p>Total Quizzes: <span id="totalQuizzes">0</span></p>
+  <p>Average Score: <span id="averageScore">0%</span></p>
+  <p>Highest Score: <span id="highestScore">0%</span></p>
+  <p>Strongest Subject: <span id="strongestSubject">-</span></p>
+  <p>Weakest Subject: <span id="weakestSubject">-</span></p>
+</div>
   <h3>My Quiz History</h3>
   <p>Loading your performance...</p>
 </div>
