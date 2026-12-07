@@ -1180,10 +1180,16 @@ finishQuiz();
 }
 }
 
-function finishQuiz(){
+async function finishQuiz(){
 document.getElementById("quiz").classList.add("hidden");
 document.getElementById("result").classList.remove("hidden");
 const percent = Math.round(score/current.length*100);
+const subject = document.getElementById("subject").value;
+const exam = document.getElementById("exam").value;
+
+if (window.saveQuizResult) {
+  await window.saveQuizResult(subject, exam, score, current.length, percent);
+}
 document.getElementById("finalScore").textContent =
 score+" / "+current.length+" ("+percent+"%)";
 document.getElementById("resultMessage").textContent =
@@ -1258,10 +1264,40 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const auth = getAuth(getApp());
+const db = getFirestore(getApp());
 
 const email = document.getElementById("studentEmail");
+window.saveQuizResult = async function(subject, exam, score, total, percent) {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  try {
+    await addDoc(collection(db, "quizResults"), {
+      uid: user.uid,
+      email: user.email,
+      subject: subject,
+      exam: exam,
+      score: score,
+      total: total,
+      percent: percent,
+      createdAt: new Date()
+    });
+
+    console.log("Quiz result saved successfully!");
+  } catch (error) {
+    console.error("Could not save quiz result:", error);
+  }
+};
 const password = document.getElementById("studentPassword");
 const message = document.getElementById("accountMessage");
 
@@ -1297,7 +1333,6 @@ document.getElementById("logoutBtn").onclick = async () => {
     message.textContent = error.message;
   }
 };
-
 onAuthStateChanged(auth, (user) => {
   if (user) {
     document.getElementById("studentAccount").style.display = "none";
