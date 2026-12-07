@@ -1334,7 +1334,9 @@ const auth = getAuth(app);
   <p>Weakest Subject: <span id="weakestSubject">-</span></p>
 </div>
   <h3>My Quiz History</h3>
-  <p>Loading your performance...</p>
+  <div id="quizHistoryList">
+  <p>Loading your quiz history...</p>
+</div>
 </div>
   <p>Start practising and improve your examination performance.</p>
   <button id="dashboardLogoutBtn">Log Out</button>
@@ -1382,6 +1384,96 @@ window.saveQuizResult = async function(subject, exam, score, total, percent) {
     console.log("Quiz result saved successfully!");
   } catch (error) {
     console.error("Could not save quiz result:", error);
+  }
+};
+window.loadQuizResults = async function() {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const history = document.getElementById("quizHistoryList");
+  history.innerHTML = "<p>Loading your quiz history...</p>";
+
+  try {
+    const resultsQuery = query(
+      collection(db, "quizResults"),
+      where("uid", "==", user.uid)
+    );
+
+    const snapshot = await getDocs(resultsQuery);
+    const results = snapshot.docs.map(doc => doc.data());
+
+    const totalQuizzes = results.length;
+    document.getElementById("totalQuizzes").textContent = totalQuizzes;
+
+    if (totalQuizzes === 0) {
+      document.getElementById("averageScore").textContent = "0%";
+      document.getElementById("highestScore").textContent = "0%";
+      document.getElementById("strongestSubject").textContent = "-";
+      document.getElementById("weakestSubject").textContent = "-";
+      history.innerHTML = "<p>No quizzes completed yet. Start practising!</p>";
+      return;
+    }
+
+    const average = Math.round(
+      results.reduce((sum, item) => sum + Number(item.percent || 0), 0) / totalQuizzes
+    );
+
+    const highest = Math.max(
+      ...results.map(item => Number(item.percent || 0))
+    );
+
+    document.getElementById("averageScore").textContent = average + "%";
+    document.getElementById("highestScore").textContent = highest + "%";
+
+    const subjectScores = {};
+
+    results.forEach(item => {
+      const subject = item.subject || "Other";
+
+      if (!subjectScores[subject]) {
+        subjectScores[subject] = { total: 0, count: 0 };
+      }
+
+      subjectScores[subject].total += Number(item.percent || 0);
+      subjectScores[subject].count += 1;
+    });
+
+    const subjects = Object.entries(subjectScores)
+      .map(([name, data]) => ({
+        name,
+        average: data.total / data.count
+      }))
+      .sort((a, b) => b.average - a.average);
+
+    document.getElementById("strongestSubject").textContent = subjects[0].name;
+    document.getElementById("weakestSubject").textContent = subjects[subjects.length - 1].name;
+
+    results.sort((a, b) => {
+      const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+      const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+      return dateB - dateA;
+    });
+
+    history.innerHTML = results.map(item => {
+      const date = item.createdAt?.toDate
+        ? item.createdAt.toDate()
+        : new Date(item.createdAt || 0);
+
+      const dateText = isNaN(date.getTime())
+        ? "Date unavailable"
+        : date.toLocaleDateString();
+
+      return `<div class="card">
+        <strong>${item.subject || "Quiz"}</strong>
+        <p>Exam: ${item.exam || "Practice"}</p>
+        <p>Score: ${item.score ?? 0}/${item.total ?? 0} (${Number(item.percent || 0)}%)</p>
+        <p>${dateText}</p>
+      </div>`;
+    }).join("");
+
+  } catch (error) {
+    console.error("Could not load quiz history:", error);
+    history.innerHTML = "<p>Unable to load your quiz history. Please try again.</p>";
   }
 };
 const password = document.getElementById("studentPassword");
