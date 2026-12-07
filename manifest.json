@@ -1,0 +1,19 @@
+
+{
+  "name": "SmartLearn Nigeria",
+  "short_name": "SmartLearn",
+  "description": "Learn, practise and succeed with JAMB, WAEC and NECO preparation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5fa",
+  "theme_color": "#101d3a",
+  "icons": [
+    {
+      "src": "SmartLearn-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
