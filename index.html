@@ -114,9 +114,10 @@ main h2 {
 }
 
 main p {
-  text-align: center;
-  color: #52617c;
+text-again: center;
+color: #52617c;
 }
+
 </style>
 </head>
 <body>
@@ -124,7 +125,7 @@ main p {
 
 <p>Learn • Practise • Succeed</p>
 </header>
-<main>
+<main><main id="learningArea" style="display:none;">
 <section id="home">
 <div class="card">
 <h2>Welcome, Future Champion!</h2>
@@ -1417,30 +1418,28 @@ document.getElementById("logoutBtn").onclick = async () => {
     message.textContent = error.message;
   }
 };
+
 onAuthStateChanged(auth, (user) => {
+  const learningArea = document.getElementById("learningArea");
+  const studentAccount = document.getElementById("studentAccount");
+  const studentDashboard = document.getElementById("studentDashboard");
+
   if (user) {
-    document.getElementById("studentAccount").style.display = "none";
-    document.getElementById("studentDashboard").style.display = "block";
+    studentAccount.style.display = "none";
+    studentDashboard.style.display = "block";
+    learningArea.style.display = "block";
     document.getElementById("dashboardEmail").textContent = user.email;
-    window.loadQuizResults();
+
+    if (window.loadQuizResults) {
+      window.loadQuizResults();
+    }
   } else {
-    document.getElementById("studentAccount").style.display = "block";
-    document.getElementById("studentDashboard").style.display = "none";
+    studentAccount.style.display = "block";
+    studentDashboard.style.display = "none";
+    learningArea.style.display = "none";
   }
 });
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function () {
-        console.log("SmartLearn is ready!");
-      })
-      .catch(function (error) {
-        console.log("Service Worker error:", error);
-      });
-  });
-}
+
 </script>
 </body>
 </html>
