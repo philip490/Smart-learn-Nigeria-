@@ -117,7 +117,26 @@ main p {
 text-again: center;
 color: #52617c;
 }
+.performance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  margin: 10px 0;
+  background: #f3f5fa;
+  border-left: 4px solid #d5ad55;
+  border-radius: 10px;
+}
 
+.performance-item span {
+  color: #667085;
+  font-size: 14px;
+}
+
+.performance-item strong {
+  color: #101d3a;
+  font-size: 18px;
+}
 </style>
 </head>
 <body>
@@ -1325,23 +1344,36 @@ const auth = getAuth(app);
   <p>You are successfully logged in to SmartLearn Nigeria.</p>
   <h3>Your Learning Progress</h3>
   <div id="performanceHistory">
-    <div id="performanceSummary">
+    
+<div id="performanceSummary" class="card">
   <h3>My Performance Summary</h3>
-  <p>Total Quizzes: <span id="totalQuizzes">0</span></p>
-  <p>Average Score: <span id="averageScore">0%</span></p>
-  <p>Highest Score: <span id="highestScore">0%</span></p>
-  <p>Strongest Subject: <span id="strongestSubject">-</span></p>
-  <p>Weakest Subject: <span id="weakestSubject">-</span></p>
+
+  <div class="performance-item">
+    <span>Total Quizzes Completed</span>
+    <strong id="totalQuizzes">0</strong>
+  </div>
+
+  <div class="performance-item">
+    <span>Average Score</span>
+    <strong id="averageScore">0%</strong>
+  </div>
+
+  <div class="performance-item">
+    <span>Highest Score</span>
+    <strong id="highestScore">0%</strong>
+  </div>
+
+  <div class="performance-item">
+    <span>Strongest Subject</span>
+    <strong id="strongestSubject">-</strong>
+  </div>
+
+  <div class="performance-item">
+    <span>Weakest Subject</span>
+    <strong id="weakestSubject">-</strong>
+  </div>
 </div>
-  <h3>My Quiz History</h3>
-  <div id="quizHistoryList">
-  <p>Loading your quiz history...</p>
-</div>
-</div>
-  <p>Start practising and improve your examination performance.</p>
-  <button id="dashboardLogoutBtn">Log Out</button>
-  <button onclick="document.getElementById('home').classList.remove('hidden'); document.getElementById('studentDashboard').style.display='none';">Back to Home</button>
-</div>
+
 
 <script type="module">
 import { getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
