@@ -1426,7 +1426,7 @@ window.loadQuizResults = async function() {
   const user = auth.currentUser;
   if (!user) return;
 
-  const history = document.getElementById("quizHistoryList");
+ const history = document.getElementById("performanceHistory");
   history.innerHTML = "<p>Loading your quiz history...</p>";
 
   try {
