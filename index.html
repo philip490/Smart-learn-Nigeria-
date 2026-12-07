@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101d3a">
 <title>SmartLearn Nigeria</title>
+<link rel="manifest" href="manifest.json">
 <style>
 /* SMARTLEARN NIGERIA - PREMIUM DESIGN */
 
@@ -594,6 +595,19 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("studentDashboard").style.display = "none";
   }
 });
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function () {
+        console.log("SmartLearn is ready!");
+      })
+      .catch(function (error) {
+        console.log("Service Worker error:", error);
+      });
+  });
+}
 </script>
 </body>
 </html>
