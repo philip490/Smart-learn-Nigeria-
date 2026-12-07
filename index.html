@@ -1190,6 +1190,46 @@ const exam = document.getElementById("exam").value;
 if (window.saveQuizResult) {
   await window.saveQuizResult(subject, exam, score, current.length, percent);
 }
+window.loadQuizResults = async function() {
+  const user = auth.currentUser;
+  const history = document.getElementById("performanceHistory");
+
+  if (!user) return;
+
+  try {
+    const q = query(
+      collection(db, "quizResults"),
+      where("uid", "==", user.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (snapshot.empty) {
+      history.innerHTML = "<h3>My Quiz History</h3><p>No quizzes completed yet.</p>";
+      return;
+    }
+
+    let output = "<h3>My Quiz History</h3>";
+
+    snapshot.forEach((doc) => {
+      const result = doc.data();
+
+      output += `
+        <p>
+          <strong>${result.subject}</strong> -
+          ${result.score}/${result.total}
+          (${result.percent}%)
+        </p>
+      `;
+    });
+
+    history.innerHTML = output;
+
+  } catch (error) {
+    console.error("Could not load quiz history:", error);
+    history.textContent = "Could not load quiz history.";
+  }
+};
 document.getElementById("finalScore").textContent =
 score+" / "+current.length+" ("+percent+"%)";
 document.getElementById("resultMessage").textContent =
@@ -1342,6 +1382,7 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("studentAccount").style.display = "none";
     document.getElementById("studentDashboard").style.display = "block";
     document.getElementById("dashboardEmail").textContent = user.email;
+    window.loadQuizResults();
   } else {
     document.getElementById("studentAccount").style.display = "block";
     document.getElementById("studentDashboard").style.display = "none";
