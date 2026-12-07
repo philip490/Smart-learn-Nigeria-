@@ -1419,6 +1419,13 @@ document.getElementById("logoutBtn").onclick = async () => {
     message.textContent = error.message;
   }
 };
+document.getElementById("dashboardLogoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert(error.message);
+  }
+};
 
 onAuthStateChanged(auth, (user) => {
   const learningArea = document.getElementById("learningArea");
